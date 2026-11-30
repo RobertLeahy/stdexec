@@ -911,7 +911,7 @@ namespace STDEXEC
         if constexpr (__same_as<decltype(__state.__values_), __ignore>)
         {
           // Unreachable: some child cannot complete with a value, so the operation cannot.
-          return __facade::__effects<>();
+          return __facade::__token<__facade::__effects<>>(__state.__rcvr_);
         }
         else if constexpr (_State::__with_variant)
         {
@@ -958,7 +958,8 @@ namespace STDEXEC
         if constexpr (_State::__sends_stopped)
           return __facade::__send(__state.__rcvr_, set_stopped);
         else
-          return __facade::__effects<>();  // Unreachable: no child can be stopped.
+          // Unreachable: no child can be stopped.
+          return __facade::__token<__facade::__effects<>>(__state.__rcvr_);
       }
     };
 

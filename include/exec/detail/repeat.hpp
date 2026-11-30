@@ -263,9 +263,10 @@ namespace experimental::execution::__repeat
       }
       else
       {
-        using __result_t =
+        using __result_t = __facade::__token_t<
+          decltype(__state.__rcvr_),
           __facade::__union_t<decltype(__algo_base::__start_iteration(__state)),
-                              __facade::__effects<set_error_t(std::exception_ptr)>>;
+                              __facade::__effects<set_error_t(std::exception_ptr)>>>;
         STDEXEC_TRY
         {
           __state.__connect_body();
@@ -323,9 +324,10 @@ namespace experimental::execution::__repeat
       }
       else
       {
-        using __result_t =
+        using __result_t = __facade::__token_t<
+          decltype(__state.__rcvr_),
           __facade::__union_t<decltype(__send_copy()),
-                              __facade::__effects<set_error_t(std::exception_ptr)>>;
+                              __facade::__effects<set_error_t(std::exception_ptr)>>>;
         STDEXEC_TRY
         {
           return __result_t(__send_copy());

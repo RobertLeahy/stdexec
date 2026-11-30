@@ -723,16 +723,17 @@ namespace STDEXEC
         if constexpr (noexcept(__state.__run()))
         {
           __state.__run();
-          return __waits_t();
+          return __facade::__token<__waits_t>(__state.__rcvr_);
         }
         else
         {
-          using __result_t =
-            __facade::__union_t<__waits_t, __facade::__effects<set_error_t(std::exception_ptr)>>;
+          using __result_t = __facade::__token_t<
+            decltype(__state.__rcvr_),
+            __facade::__union_t<__waits_t, __facade::__effects<set_error_t(std::exception_ptr)>>>;
           STDEXEC_TRY
           {
             __state.__run();
-            return __result_t(__waits_t());
+            return __result_t(__facade::__token<__waits_t>(__state.__rcvr_));
           }
           STDEXEC_CATCH_ALL
           {

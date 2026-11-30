@@ -153,7 +153,7 @@ namespace experimental::execution
                                              std::current_exception());
           }
         }
-        return STDEXEC::__facade::__effects<>();
+        return STDEXEC::__facade::__token<STDEXEC::__facade::__effects<>>(__state.__rcvr_);
       }
     };
 

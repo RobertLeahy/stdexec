@@ -223,7 +223,11 @@ namespace STDEXEC
         return __facade::__choose(
           __state.__scope_->__start_join_sender(__state),
           [&]() noexcept { return __facade::__send(__state.__rcvr_, set_value_t()); },
-          []() noexcept { return __facade::__effects<__facade::__starts<__joined>>(); });
+          [&]() noexcept
+          {
+            return __facade::__token<__facade::__effects<__facade::__starts<__joined>>>(
+              __state.__rcvr_);
+          });
       }
 
       using __facade::__defaults::__complete;

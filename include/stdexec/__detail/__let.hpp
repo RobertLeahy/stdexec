@@ -366,7 +366,9 @@ namespace STDEXEC
           // it asks the sender for its completions there. (Then the algorithm's sender does
           // not type-check either, so it is never connected, and this never runs.)
           if constexpr (!sender_in<__sender2_t, env_of_t<__receiver2_t>>)
-            return __facade::__effects<__facade::__starts<__result_op<__decay_t<_Args>...>>>();
+            return __facade::__token<
+              __facade::__effects<__facade::__starts<__result_op<__decay_t<_Args>...>>>>(
+              __state.__rcvr_);
           else
             return __facade::__type_error(
               __mexception<_WHAT_(_FUNCTION_RETURNS_A_SENDER_THAT_CANNOT_BE_CONNECTED_),
@@ -388,11 +390,12 @@ namespace STDEXEC
           if constexpr (_State::__walking())
           {
             if constexpr (__nothrow_v)
-              return __started_t();
+              return __facade::__token<__started_t>(__state.__rcvr_);
             else
-              return __facade::__union_t<__started_t,
-                                         __facade::__effects<set_error_t(std::exception_ptr)>>(
-                __started_t());
+              return __facade::__token<
+                __facade::__union_t<__started_t,
+                                    __facade::__effects<set_error_t(std::exception_ptr)>>>(
+                __state.__rcvr_);
           }
           else
           {
@@ -416,9 +419,10 @@ namespace STDEXEC
             }
             else
             {
-              using __result_t =
+              using __result_t = __facade::__token_t<
+                decltype(__state.__rcvr_),
                 __facade::__union_t<decltype(__start_next()),
-                                    __facade::__effects<set_error_t(std::exception_ptr)>>;
+                                    __facade::__effects<set_error_t(std::exception_ptr)>>>;
               STDEXEC_TRY
               {
                 return __result_t(__start_next());

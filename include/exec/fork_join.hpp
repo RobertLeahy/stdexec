@@ -446,8 +446,8 @@ namespace experimental::execution
           return STDEXEC::__facade::__start_nested<STDEXEC::__facade::__child<0>>(
             *state._child_op_);
         else
-          return STDEXEC::__facade::__effects<
-            STDEXEC::__facade::__starts<STDEXEC::__facade::__child<0>>>();
+          return STDEXEC::__facade::__token<STDEXEC::__facade::__effects<
+            STDEXEC::__facade::__starts<STDEXEC::__facade::__child<0>>>>(state.__rcvr_);
       }
 
       using STDEXEC::__facade::__defaults::__complete;
@@ -482,7 +482,8 @@ namespace experimental::execution
         if constexpr (State::_connectable)
           return STDEXEC::__facade::__start_nested<_fork_op>(state._fork_op_);
         else
-          return STDEXEC::__facade::__effects<STDEXEC::__facade::__starts<_fork_op>>();
+          return STDEXEC::__facade::__token<
+            STDEXEC::__facade::__effects<STDEXEC::__facade::__starts<_fork_op>>>(state.__rcvr_);
       }
     };
   }  // namespace _fork_join

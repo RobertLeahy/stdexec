@@ -449,11 +449,12 @@ namespace STDEXEC
         if constexpr (_State::__walking())
         {
           if constexpr (_State::template __nothrow_attach<_Idx>())
-            return __started_t();
+            return __facade::__token<__started_t>(__state.__rcvr_);
           else
-            return __facade::__union_t<__started_t,
-                                       __facade::__effects<set_error_t(std::exception_ptr)>>(
-              __started_t());
+            return __facade::__token<
+              __facade::__union_t<__started_t,
+                                  __facade::__effects<set_error_t(std::exception_ptr)>>>(
+              __state.__rcvr_);
         }
         else
         {
@@ -487,9 +488,10 @@ namespace STDEXEC
           }
           else
           {
-            using __result_t =
+            using __result_t = __facade::__token_t<
+              decltype(__state.__rcvr_),
               __facade::__union_t<decltype(__start()),
-                                  __facade::__effects<set_error_t(std::exception_ptr)>>;
+                                  __facade::__effects<set_error_t(std::exception_ptr)>>>;
             STDEXEC_TRY
             {
               return __result_t(__start());

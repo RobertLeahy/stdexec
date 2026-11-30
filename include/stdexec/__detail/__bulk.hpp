@@ -281,9 +281,10 @@ namespace STDEXEC
         }
         else
         {
-          using __result_t =
+          using __result_t = __facade::__token_t<
+            decltype(__state.__rcvr_),
             __facade::__union_t<__facade::__effects<set_value_t(_Args...)>,
-                                __facade::__effects<set_error_t(std::exception_ptr)>>;
+                                __facade::__effects<set_error_t(std::exception_ptr)>>>;
           STDEXEC_TRY
           {
             __bulk::__run<_AlgoTag>(__state.__data_, __args...);

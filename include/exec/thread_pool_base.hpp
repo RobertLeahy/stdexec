@@ -643,9 +643,10 @@ namespace experimental::execution
           }
           else
           {
-            using result_t =
+            using result_t = __facade::__token_t<
+              decltype(state.__rcvr_),
               __facade::__union_t<decltype(run(__declval<values_t&>())),
-                                  __facade::__effects<set_error_t(std::exception_ptr)>>;
+                                  __facade::__effects<set_error_t(std::exception_ptr)>>>;
             STDEXEC_TRY
             {
               return result_t(

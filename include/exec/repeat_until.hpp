@@ -89,10 +89,11 @@ namespace experimental::execution
         }
         else
         {
-          using __result_t =
+          using __result_t = __facade::__token_t<
+            decltype(__state.__rcvr_),
             __facade::__union_t<decltype(__until_algo::__finish(__state)),
                                 decltype(__until_algo::__next(__state)),
-                                __facade::__effects<set_error_t(std::exception_ptr)>>;
+                                __facade::__effects<set_error_t(std::exception_ptr)>>>;
           bool __done = false;
           STDEXEC_TRY
           {

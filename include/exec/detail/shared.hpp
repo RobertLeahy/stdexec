@@ -876,12 +876,14 @@ namespace experimental::execution::__shared
     }
 
     template <class _State, class _Children>
-    static constexpr auto __start(_State &__state, _Children &) noexcept
-      -> __start_token_t<_Tag, typename _State::__variant_t, typename _State::__receiver_t>
+    static constexpr auto __start(_State &__state, _Children &) noexcept -> __facade::__token_t<
+      typename _State::__receiver_t,
+      __start_token_t<_Tag, typename _State::__variant_t, typename _State::__receiver_t>>
     {
       using __stop_token_t = stop_token_of_t<env_of_t<typename _State::__receiver_t>>;
-      using __result_t =
-        __start_token_t<_Tag, typename _State::__variant_t, typename _State::__receiver_t>;
+      using __result_t     = __facade::__token_t<
+            typename _State::__receiver_t,
+            __start_token_t<_Tag, typename _State::__variant_t, typename _State::__receiver_t>>;
       auto __send_results = [&]() noexcept
       {
         return __shared::__with_results<_Tag>(__state.__sh_state_->__results_,
@@ -900,7 +902,8 @@ namespace experimental::execution::__shared
         if (__state.__sh_state_->__try_add_waiter(&__state, never_stop_token())
             == __waiting::__added)
         {
-          return __result_t(__facade::__effects<__facade::__starts<__shared_op>>());
+          return __result_t(__facade::__token<__facade::__effects<__facade::__starts<__shared_op>>>(
+            __state.__rcvr_));
         }
         else
         {
@@ -933,8 +936,10 @@ namespace experimental::execution::__shared
           switch (__state.__sh_state_->__try_add_waiter(&__state, __stok))
           {
           case __waiting::__added:
-            return __result_t(__facade::__effects<__facade::__starts<__shared_op>,
-                                                  __facade::__starts<__stop_request>>());
+            return __result_t(
+              __facade::__token<__facade::__effects<__facade::__starts<__shared_op>,
+                                                    __facade::__starts<__stop_request>>>(
+                __state.__rcvr_));
           case __waiting::__done:
             // The shared operation has completed: send its results now.
             __state.__deregister_stop_callback();

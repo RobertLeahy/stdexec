@@ -243,6 +243,30 @@ namespace STDEXEC
       return STDEXEC::__apply(__send_fn<_Receiver, _Tag>{__rcvr}, static_cast<_Tuple &&>(__tupl));
     }
 
+    // A token that an algorithm names itself, as a handler's result: for example, that an
+    // operation it registered with will complete it later, or that a path cannot be taken.
+    // Algorithms never construct tokens themselves, but make them with __token, as they
+    // make the tokens of completions and starts with __send and __start_nested, so that what
+    // a handler returns is always what the facade says a token is. The receiver says
+    // whether the handler runs in the walk (where it is an archetype) or for real, so that
+    // a token can differ between the two. (Today it does not.)
+    //
+    //   return __facade::__token<__effects<__starts<__shared_op>>>(__state.__rcvr_);
+    //
+    // __token_t<_Receiver, _Token> is its type, for naming results: a handler whose result is
+    // a union of tokens declares it as __token_t<_Receiver, __union_t<...>>.
+    STDEXEC_MODULE_EXPORT_AUTHORING
+    template <class _Receiver, class _Token>
+    using __token_t = _Token;
+
+    STDEXEC_MODULE_EXPORT_AUTHORING
+    template <class _Token, class _Receiver>
+    STDEXEC_ATTRIBUTE(nodiscard, always_inline, host, device)
+    constexpr auto __token(_Receiver &) noexcept -> __token_t<_Receiver, _Token>
+    {
+      return __token_t<_Receiver, _Token>();
+    }
+
     ////////////////////////////////////////////////////////////////////////////////////////
     // 3. Combinators for control flow whose paths complete differently
     STDEXEC_MODULE_EXPORT_AUTHORING
