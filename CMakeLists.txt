@@ -304,7 +304,7 @@ if(STDEXEC_BUILD_TESTS)
   # These headers are Linux-only.
   if(NOT LINUX)
     set_source_files_properties(
-      include/exec/linux/io_uring_context.hpp
+      include/exec/io_uring/context.hpp
       include/exec/linux/memory_mapped_region.hpp
       include/exec/linux/detail/memory_mapped_region.hpp
       include/exec/linux/safe_file_descriptor.hpp

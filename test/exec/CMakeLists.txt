@@ -48,7 +48,7 @@ set(exec_test_sources
     test_started_by.cpp
     test_stopped_by.cpp
     test_reschedule.cpp
-    $<$<BOOL:${STDEXEC_ENABLE_IO_URING}>:test_io_uring_context.cpp>
+    $<$<BOOL:${STDEXEC_ENABLE_IO_URING}>:io_uring/test_context.cpp>
     $<$<BOOL:${STDEXEC_ENABLE_WINDOWS_THREAD_POOL}>:test_windows_thread_pool_context.cpp>
     test_trampoline_scheduler.cpp
     test_scheduler_concept.cpp
