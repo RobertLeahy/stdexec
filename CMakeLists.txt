@@ -304,7 +304,36 @@ if(STDEXEC_BUILD_TESTS)
   # These headers are Linux-only.
   if(NOT LINUX)
     set_source_files_properties(
+      include/exec/io_uring/accept.hpp
+      include/exec/io_uring/accept_object.hpp
+      include/exec/io_uring/bind.hpp
+      include/exec/io_uring/can_populate_sqe.hpp
+      include/exec/io_uring/close.hpp
+      include/exec/io_uring/connect.hpp
       include/exec/io_uring/context.hpp
+      include/exec/io_uring/file_descriptor.hpp
+      include/exec/io_uring/has_file_descriptor.hpp
+      include/exec/io_uring/link.hpp
+      include/exec/io_uring/listen.hpp
+      include/exec/io_uring/mkdir.hpp
+      include/exec/io_uring/open.hpp
+      include/exec/io_uring/open_object.hpp
+      include/exec/io_uring/process_object.hpp
+      include/exec/io_uring/random_object.hpp
+      include/exec/io_uring/read.hpp
+      include/exec/io_uring/read_some.hpp
+      include/exec/io_uring/rename.hpp
+      include/exec/io_uring/shutdown.hpp
+      include/exec/io_uring/socket.hpp
+      include/exec/io_uring/socket_object.hpp
+      include/exec/io_uring/stat.hpp
+      include/exec/io_uring/sync.hpp
+      include/exec/io_uring/syscall_or_throw.hpp
+      include/exec/io_uring/tmpfile_object.hpp
+      include/exec/io_uring/truncate.hpp
+      include/exec/io_uring/unlink.hpp
+      include/exec/io_uring/write.hpp
+      include/exec/io_uring/write_some.hpp
       include/exec/linux/memory_mapped_region.hpp
       include/exec/linux/detail/memory_mapped_region.hpp
       include/exec/linux/safe_file_descriptor.hpp
